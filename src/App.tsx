@@ -6,6 +6,8 @@ import { loadLog, saveLog, type Saved } from './storage'
 import Comparison from './Comparison'
 type Measure = 'ghg' | 'water' | 'kg'
 
+const WALKTHROUGH = `${import.meta.env.BASE_URL}demo.html`
+
 function today(): string {
   return isoDay(new Date())
 }
@@ -179,6 +181,8 @@ export default function App() {
             <p className="empty">{daysComplete === 7 ? 'You marked all 7 days complete with no edible food waste recorded.' : 'Nothing logged in the last 7 days yet. Add what you throw away, or look at the example week.'}</p>
           )}
           {!example && <Comparison comparison={comparison} />}
+          {example && <p className="fine example-next">The example covers one week, so it has no week-to-week comparison. In your own log, the comparison appears after 14 days are marked complete.{' '}
+            <a href={WALKTHROUGH}>The captioned walkthrough</a> shows one with made-up entries.</p>}
         </section>
       </main>
 
@@ -210,11 +214,13 @@ export default function App() {
           Footprints are global averages for producing each food, from farm to shop: greenhouse gas emissions and freshwater
           withdrawals per kilogram from Poore &amp; Nemecek (2018), <cite>Science</cite> 360(6392), as published by{' '}
           <a href="https://ourworldindata.org/grapher/ghg-per-kg-poore">Our World in Data</a> (CC BY 4.0). Cooked rice, pasta and
-          pulses are converted back to their dry weight. The household average is from the{' '}
-          <a href="https://www.unep.org/resources/publication/food-waste-index-report-2024">UNEP Food Waste Index Report 2024</a>.
-          Its 79 kg household estimate includes inedible parts, so it is not a like-for-like benchmark for this edible-food log.
+          pulses are converted back to their dry weight. Scraps does not score your log against a household average: the 79 kg
+          per person per year in the{' '}
+          <a href="https://www.unep.org/resources/publication/food-waste-index-report-2024">UNEP Food Waste Index Report 2024</a>{' '}
+          includes inedible parts, so it is not a like-for-like benchmark for this edible-food log.
           The app has no uploads or analytics. Built for Green Shift Hacks 2026.
         </p>
+        <p><a href={WALKTHROUGH}>Watch the captioned walkthrough</a> (about 85 seconds, made-up inputs, no narration).</p>
       </footer>
     </div>
   )

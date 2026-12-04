@@ -126,6 +126,8 @@ select { width: 100%; }
 .footprint-changes dd { margin: 4px 0 0; }
 .footprint-changes dd span { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
 .comparison-context { font-weight: 550; }
+.example-next { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 18px; }
+.footer p + p { margin-top: 8px; }
 .food-changes { margin-top: 16px; }
 .food-changes summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 .food-changes .field { margin: 10px 0; }

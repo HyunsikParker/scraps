@@ -49,6 +49,24 @@ describe('honest reporting', () => {
     const reopened = render(<App />)
     expect(reopened.container.querySelector('.entries tbody tr')).toBeNull()
   })
+  it('says why the example has no comparison and links to the walkthrough, without showing one', () => {
+    render(<App />)
+    expect(screen.queryByText(/The example covers one week/)).toBeNull()
+    expect(screen.getByRole('region', { name: 'Did your recorded waste change?' })).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: 'Show a made-up example week' }))
+    expect(screen.getByText(/The example covers one week, so it has no week-to-week comparison/)).toBeVisible()
+    expect(screen.getByRole('link', { name: 'The captioned walkthrough' })).toHaveAttribute('href', '/demo.html')
+    expect(screen.queryByRole('region', { name: 'Did your recorded waste change?' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Back to my log' }))
+    expect(screen.queryByText(/The example covers one week/)).toBeNull()
+  })
+  it('links to the walkthrough from the footer and does not present the UNEP figure as a benchmark', () => {
+    const { container } = render(<App />)
+    expect(screen.getByRole('link', { name: 'Watch the captioned walkthrough' })).toHaveAttribute('href', '/demo.html')
+    const footer = container.querySelector('.footer')!
+    expect(footer.textContent).toMatch(/does not score your log against a household average/)
+    expect(footer.textContent).not.toMatch(/The household average is from/)
+  })
   it('reports a save failure rather than implying the log is stored', () => {
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('Full storage') })
     render(<App />)
