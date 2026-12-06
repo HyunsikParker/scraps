@@ -32,6 +32,7 @@ function sampleWeek(): Entry[] {
 }
 
 function fmt(n: number, digits = 1): string {
+  if (n > 0 && n < 10 ** -digits) return n.toLocaleString('en-US', { maximumSignificantDigits: 2 })
   if (n >= 100) return Math.round(n).toLocaleString('en-US')
   return n.toFixed(n < 10 ? digits : 0)
 }

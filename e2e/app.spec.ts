@@ -44,6 +44,8 @@ test('logging my own waste (one entry by the Enter key), and the log survives a 
   await page.getByRole('button', { name: 'Add to my log' }).click()
   await expect(page.getByRole('status')).toContainText('Added cheese, 50 g')
   await page.getByRole('combobox', { name: /^Food/ }).selectOption('rice')
+  await page.getByPlaceholder('160').fill('1')
+  await expect(page.locator('.preview strong')).toHaveText(['0.0016 kg CO2e', '0.8 litres of freshwater withdrawals'])
   await page.getByPlaceholder('160').fill('280')
   await page.keyboard.press('Enter')
   await expect(page.locator('.lever h3')).toHaveText('Your biggest lever: cheese')
